@@ -1,6 +1,8 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
+const API = (import.meta.env.VITE_API_URL || "").replace(/\/$/, "");
+
 const fmt = (iso) => (iso ? new Date(iso).toLocaleDateString(undefined, { day: "2-digit", month: "short", year: "numeric" }) : "");
 const Badge = ({ s }) => (s ? <span className={`badge ${s}`}>{s}</span> : null);
 
@@ -16,7 +18,7 @@ export default function App() {
 
   const load = useCallback(async () => {
     try {
-      const r = await fetch("/api/dashboard");
+      const r = await fetch(`${API}/api/dashboard`);
       if (!r.ok) throw new Error((await r.json()).detail || r.statusText);
       setData(await r.json());
       setLoadError("");
@@ -26,7 +28,7 @@ export default function App() {
   }, []);
 
   const pollStatus = useCallback(async () => {
-    const s = await (await fetch("/api/sync/status")).json();
+    const s = await (await fetch(`${API}/api/sync/status`)).json();
     setSync(s);
     if (s.running) {
       poll.current = setTimeout(pollStatus, 1500);
@@ -38,7 +40,7 @@ export default function App() {
   const startSync = useCallback(async () => {
     clearTimeout(poll.current);
     try {
-      const s = await (await fetch("/api/sync", { method: "POST" })).json();
+      const s = await (await fetch(`${API}/api/sync`, { method: "POST" })).json();
       setSync(s);
       pollStatus();
     } catch (e) {
