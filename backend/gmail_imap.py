@@ -28,6 +28,14 @@ NOISE_SENDERS = re.compile(
     re.I,
 )
 
+# OTP / verification / password mails are never application progress.
+OTP_SUBJECT = re.compile(
+    r"\botp\b|one[- ]time (password|passcode|code)|verification code|verify your|"
+    r"confirm your (email|account)|security code|password reset|reset your password|"
+    r"activate your account",
+    re.I,
+)
+
 
 def _decode(value: str | None) -> str:
     if not value:
@@ -122,5 +130,7 @@ def fetch_email(m: imaplib.IMAP4_SSL, uid: bytes, message_id: str) -> dict | Non
 
 def looks_job_related(e: dict) -> bool:
     if NOISE_SENDERS.search(e["sender"]):
+        return False
+    if OTP_SUBJECT.search(e["subject"]):
         return False
     return bool(JOB_KEYWORDS.search(f"{e['subject']} {e['body'][:1500]}"))

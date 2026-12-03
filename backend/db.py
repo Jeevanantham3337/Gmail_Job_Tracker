@@ -71,6 +71,45 @@ def save_email(row: dict) -> None:
         )
 
 
+def upsert_email(row: dict) -> None:
+    """Insert or overwrite (used when reprocessing)."""
+    with conn() as c, c.cursor() as cur:
+        cur.execute(
+            """
+            INSERT INTO gmail_tracker.emails
+              (message_id, received_at, sender, subject, is_job, company, role, status, summary)
+            VALUES (%(message_id)s, %(received_at)s, %(sender)s, %(subject)s, %(is_job)s,
+                    %(company)s, %(role)s, %(status)s, %(summary)s)
+            ON CONFLICT (message_id) DO UPDATE SET
+              is_job = EXCLUDED.is_job, company = EXCLUDED.company, role = EXCLUDED.role,
+              status = EXCLUDED.status, summary = EXCLUDED.summary, analyzed_at = now()
+            """,
+            row,
+        )
+
+
+def normalize_companies() -> int:
+    """Give every spelling of the same company one display name. Returns rows changed."""
+    from collections import Counter, defaultdict
+
+    from analyzer import company_key
+
+    with conn() as c, c.cursor() as cur:
+        cur.execute("SELECT message_id, company FROM gmail_tracker.emails WHERE is_job AND company IS NOT NULL")
+        rows = cur.fetchall()
+        groups = defaultdict(Counter)
+        for _, name in rows:
+            groups[company_key(name)][name.strip()] += 1
+        best = {k: sorted(v.items(), key=lambda kv: (-kv[1], len(kv[0])))[0][0] for k, v in groups.items()}
+        changed = 0
+        for mid, name in rows:
+            target = best[company_key(name)]
+            if target != name:
+                cur.execute("UPDATE gmail_tracker.emails SET company = %s WHERE message_id = %s", (target, mid))
+                changed += 1
+        return changed
+
+
 def load_job_emails() -> pd.DataFrame:
     with conn() as c:
         df = pd.read_sql_query(
