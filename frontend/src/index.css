@@ -93,3 +93,68 @@ details table { margin-top: 12px; }
   td::before { content: attr(data-label); color: var(--muted); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .03em; text-align: left; flex: 0 0 82px; }
   td:empty { display: none; }
 }
+
+/* ===== Modern theme layer: dark glass + aurora gradients ===== */
+:root, :root[data-x] {
+  --bg: #0a0b14; --surface: rgba(255,255,255,.05); --text: #f1f5f9; --muted: #8b93a7;
+  --border: rgba(255,255,255,.09); --primary: #8b5cf6; --primary-2: #06b6d4; --radius: 20px;
+  --shadow: 0 10px 40px -12px rgba(0,0,0,.6);
+  font-family: "Inter", "Plus Jakarta Sans", system-ui, sans-serif;
+  color-scheme: dark;
+}
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(900px 500px at 10% -10%, rgba(139,92,246,.28), transparent 60%),
+    radial-gradient(800px 500px at 95% 0%, rgba(6,182,212,.22), transparent 60%),
+    radial-gradient(700px 500px at 50% 110%, rgba(236,72,153,.14), transparent 60%),
+    var(--bg);
+  background-attachment: fixed;
+}
+.wrap { padding: 24px 20px 48px; }
+.hero {
+  margin: 0; padding: 28px 32px; border-radius: 24px;
+  background: linear-gradient(135deg, rgba(139,92,246,.25), rgba(6,182,212,.15));
+  border: 1px solid var(--border); backdrop-filter: blur(20px); box-shadow: var(--shadow);
+}
+h1 { font-size: 28px; font-weight: 800; background: linear-gradient(90deg, #fff, #c4b5fd 60%, #67e8f9); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.sub { color: var(--muted); opacity: 1; }
+.auto { background: rgba(255,255,255,.06); border: 1px solid var(--border); color: var(--text); }
+button {
+  background: linear-gradient(135deg, #8b5cf6, #06b6d4); color: #fff;
+  box-shadow: 0 8px 24px -6px rgba(139,92,246,.6); transition: transform .15s, box-shadow .15s;
+}
+button:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 12px 28px -6px rgba(6,182,212,.6); }
+input, select { background: rgba(255,255,255,.06); border-color: var(--border); color: var(--text); }
+select option { background: #151827; color: var(--text); }
+.pull { margin-top: 0; }
+.card, .status-line {
+  background: var(--surface); border: 1px solid var(--border);
+  backdrop-filter: blur(16px); box-shadow: var(--shadow);
+}
+.card { margin-top: 18px; }
+.status-line { margin-top: 18px; border-radius: 14px; }
+.kpi { transition: transform .2s, border-color .2s; }
+.kpi:hover { transform: translateY(-4px); border-color: var(--accent); }
+.kpi::before { inset: auto 0 0 0; width: auto; height: 3px; background: linear-gradient(90deg, var(--accent), transparent); }
+.kpi::after { content: ""; position: absolute; top: -40px; right: -40px; width: 120px; height: 120px; border-radius: 50%; background: var(--accent); opacity: .18; filter: blur(30px); }
+.kpi .v { font-size: 36px; letter-spacing: -.03em; }
+th { border-bottom: 1px solid var(--border); }
+th, td { border-bottom-color: var(--border); }
+tbody tr { transition: background .15s; }
+tbody tr:hover { background: rgba(255,255,255,.05); }
+.badge { background: rgba(255,255,255,.08); color: #cbd5e1; border: 1px solid var(--border); }
+.badge.Applied { background: rgba(59,130,246,.15); color: #93c5fd; border-color: rgba(59,130,246,.35); }
+.badge.Acknowledged { background: rgba(99,102,241,.15); color: #a5b4fc; border-color: rgba(99,102,241,.35); }
+.badge.Interview { background: rgba(34,197,94,.15); color: #86efac; border-color: rgba(34,197,94,.35); }
+.badge.Assessment { background: rgba(245,158,11,.15); color: #fcd34d; border-color: rgba(245,158,11,.35); }
+.badge.Offer { background: rgba(16,185,129,.2); color: #6ee7b7; border-color: rgba(16,185,129,.4); }
+.badge.Rejected { background: rgba(239,68,68,.15); color: #fca5a5; border-color: rgba(239,68,68,.35); }
+.badge.Follow-up\ needed { background: rgba(251,191,36,.15); color: #fde68a; border-color: rgba(251,191,36,.35); }
+.err { background: rgba(239,68,68,.12); color: #fca5a5; border: 1px solid rgba(239,68,68,.3); }
+.recharts-tooltip-wrapper .recharts-default-tooltip { background: #151827 !important; border: 1px solid var(--border) !important; border-radius: 10px; }
+@media (max-width: 640px) {
+  .wrap { padding: 14px 14px 32px; }
+  .hero { margin: 0; padding: 20px; }
+  tr { background: rgba(255,255,255,.03); }
+}

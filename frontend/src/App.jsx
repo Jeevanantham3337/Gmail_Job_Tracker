@@ -140,7 +140,7 @@ export default function App() {
                   <XAxis type="number" allowDecimals={false} tick={{ fontSize: 12 }} />
                   <YAxis type="category" dataKey="stage" width={isMobile ? 78 : 100} tick={{ fontSize: 12 }} />
                   <Tooltip />
-                  <Bar dataKey="count" fill="#6366f1" radius={[0, 6, 6, 0]} />
+                  <Bar dataKey="count" fill="#8b5cf6" radius={[0, 8, 8, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -152,7 +152,7 @@ export default function App() {
                   <XAxis dataKey="week" tick={{ fontSize: 12 }} />
                   <YAxis allowDecimals={false} width={30} tick={{ fontSize: 12 }} />
                   <Tooltip />
-                  <Bar dataKey="count" fill="#10b981" radius={[6, 6, 0, 0]} />
+                  <Bar dataKey="count" fill="#06b6d4" radius={[8, 8, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
